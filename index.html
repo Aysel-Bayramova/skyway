@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAY | Aviabilet Satışı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">✈ SKYWAY</div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Ana səhifə</a></li>
+                <li><a href="#flights">Uçuşlar</a></li>
+                <li><a href="#about">Haqqımızda</a></li>
+                <li><a href="#contact">Əlaqə</a></li>
+            </ul>
+
+            <a href="#booking" class="nav-button">Bilet al</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <p class="subtitle">DÜNYANI KƏŞF ETMƏYİN VAXTIDIR</p>
+
+            <h1>
+                Xəyallarındakı səyahətə<br>
+                <span>bizimlə uç!</span>
+            </h1>
+
+            <p class="hero-text">
+                Ən uyğun uçuşları tap, rahatlıqla biletini seç
+                və yeni macəralara doğru yola çıx.
+            </p>
+
+            <a href="#booking" class="main-button">
+                Bilet axtar →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- BOOKING SEARCH -->
+    <section class="booking-section" id="booking">
+
+        <div class="section-heading">
+            <h2>Uçuşunu axtar</h2>
+            <p>Səyahət məlumatlarını daxil et və uçuşunu seç.</p>
+        </div>
+
+        <form id="flightForm">
+
+            <div class="form-group">
+                <label>Haradan</label>
+                <select id="from" required>
+                    <option value="">Şəhər seç</option>
+                    <option value="Bakı">Bakı</option>
+                    <option value="İstanbul">İstanbul</option>
+                    <option value="London">London</option>
+                    <option value="Paris">Paris</option>
+                    <option value="Roma">Roma</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Haraya</label>
+                <select id="to" required>
+                    <option value="">Şəhər seç</option>
+                    <option value="Bakı">Bakı</option>
+                    <option value="İstanbul">İstanbul</option>
+                    <option value="London">London</option>
+                    <option value="Paris">Paris</option>
+                    <option value="Roma">Roma</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Uçuş tarixi</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Sərnişin sayı</label>
+                <select id="passengers">
+                    <option value="1">1 sərnişin</option>
+                    <option value="2">2 sərnişin</option>
+                    <option value="3">3 sərnişin</option>
+                    <option value="4">4 sərnişin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="search-button">
+                Uçuşları axtar
+            </button>
+
+        </form>
+    </section>
+
+    <!-- FLIGHTS -->
+    <section class="flights-section" id="flights">
+
+        <div class="section-heading">
+            <h2>Populyar istiqamətlər</h2>
+            <p>Ən çox seçilən səyahət istiqamətlərini kəşf et.</p>
+        </div>
+
+        <div id="flightResults" class="flight-results"></div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+        <h2>SKYWAY haqqında</h2>
+
+        <p>
+            SKYWAY səyahət planlaşdırılmasını asanlaşdırmaq
+            məqsədilə hazırlanmış onlayn aviabilet platformasıdır.
+            Məqsədimiz istifadəçilərə rahat uçuş axtarışı və
+            sadə bilet sifarişi imkanı yaratmaqdır.
+        </p>
+
+    </section>
+
+    <!-- CONTACT -->
+    <footer id="contact">
+
+        <h2>SKYWAY ✈</h2>
+
+        <p>Səyahətiniz bizimlə başlayır!</p>
+
+        <p>© 2026 SKYWAY. Bütün hüquqlar qorunur.</p>
+
+    </footer>
+
+
+    <!-- ================================= -->
+    <!-- BILET SIFARISI PENCERESI -->
+    <!-- ================================= -->
+
+    <div class="modal" id="bookingModal">
+
+        <div class="modal-content">
+
+            <button type="button"
+                    class="close-modal"
+                    onclick="closeModal()">×</button>
+
+            <h2>✈ SKYWAY</h2>
+
+            <h3>Səyahətini tamamla!</h3>
+
+            <p>Məlumatlarını daxil et və biletini sifariş et.</p>
+
+            <form id="bookingForm">
+
+                <label>Ad və soyad</label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Adınızı və soyadınızı daxil edin"
+                    required
+                >
+
+                <label>Telefon nömrəsi</label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="+994 XX XXX XX XX"
+                    required
+                >
+
+                <label>E-poçt ünvanı</label>
+
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="example@gmail.com"
+                    required
+                >
+
+                <div id="orderDetails"></div>
+
+                <button type="submit" class="confirm-button">
+                    Sifarişi təsdiqlə
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

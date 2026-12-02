@@ -1,0 +1,526 @@
+
+/* =====================================
+   SKYWAY - AIRLINE BOOKING WEBSITE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f8fc;
+    color: #172b4d;
+}
+
+/* =====================================
+   NAVIGATION BAR
+===================================== */
+
+header {
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #0879d9;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #33445f;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #0879d9;
+}
+
+.nav-button {
+    background: #0879d9;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: #005bac;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,35,75,0.88),
+            rgba(8,35,75,0.15)
+        ),
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800')
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: white;
+}
+
+.subtitle {
+    color: #83d0ff;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #58c3ff;
+}
+
+.hero-text {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #0879d9;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #005bac;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   BOOKING SEARCH SECTION
+===================================== */
+
+.booking-section {
+    max-width: 1150px;
+    margin: -50px auto 70px;
+    position: relative;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.10);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #78869a;
+}
+
+#flightForm {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 14px;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    outline: none;
+    background: #f9fbfe;
+    width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #0879d9;
+}
+
+.search-button {
+    grid-column: 1 / -1;
+    padding: 15px;
+    background: #0879d9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-button:hover {
+    background: #005bac;
+}
+
+/* =====================================
+   FLIGHTS SECTION
+===================================== */
+
+.flights-section {
+    padding: 50px 8%;
+}
+
+.flight-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.flight-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.flight-card:hover {
+    transform: translateY(-7px);
+}
+
+.flight-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.flight-info {
+    padding: 22px;
+}
+
+.flight-info h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.flight-info p {
+    color: #78869a;
+    margin-bottom: 12px;
+}
+
+.flight-info strong {
+    color: #0879d9;
+    font-size: 23px;
+}
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+.about-section {
+    background: #eaf4ff;
+    padding: 75px 12%;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    max-width: 800px;
+    margin: auto;
+    color: #52647c;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    background: #102c50;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    color: #58c3ff;
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 10px 0;
+    color: #d1deed;
+}
+
+/* =====================================
+   BOOKING MODAL
+===================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(5, 20, 40, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    border-radius: 18px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    color: #0879d9;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.modal-content h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.modal-content p {
+    color: #78869a;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #52647c;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: #0879d9;
+    transform: rotate(90deg);
+}
+
+#bookingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#bookingForm label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#bookingForm input {
+    padding: 14px;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    width: 100%;
+}
+
+#bookingForm input:focus {
+    border-color: #0879d9;
+    box-shadow: 0 0 0 3px rgba(8,121,217,0.10);
+}
+
+#orderDetails {
+    background: #eaf4ff;
+    padding: 15px;
+    border-radius: 10px;
+    color: #173b65;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+.confirm-button {
+    background: #0879d9;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.confirm-button:hover {
+    background: #005bac;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN - TABLET
+===================================== */
+
+@media (max-width: 850px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    #flightForm {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flight-results {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE DESIGN - MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .booking-section {
+        margin: 20px 15px 50px;
+        padding: 22px;
+    }
+
+    #flightForm {
+        grid-template-columns: 1fr;
+    }
+
+    .flight-results {
+        grid-template-columns: 1fr;
+    }
+
+    .flights-section {
+        padding: 30px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+
+    .about-section {
+        padding: 55px 8%;
+    }
+}
